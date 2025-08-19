@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sultan Solar & General Enterprises LTD</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: white;
+            color: #333;
+            opacity: 0;
+            transition: opacity 1s ease-in; /* Page fade-in */
+        }
+        header {
+            background: linear-gradient(90deg, rgba(168, 4, 4, 0.644), goldenrod);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-bottom: 5px solid rgba(40, 28, 3, 0.719);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+        }
+        header h2 {
+            font-size: 1.2em;
+            color: #ffefb3;
+        }
+        nav {
+            background-color: rgba(234, 94, 7, 0.7);
+            display: flex;
+            justify-content: center;
+            padding: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s, transform 0.3s;
+        }
+        nav a:hover, nav a.active {
+            color: yellow;
+            transform: scale(1.1);
+        }
+        section {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 3px solid goldenrod;
+            border-radius: 12px;
+            background: rgb(245, 206, 206);
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: red;
+            border-bottom: 2px solid goldenrod;
+            padding-bottom: 5px;
+        }
+        .img img {
+            transition: transform 0.4s;
+        }
+        .img img:hover {
+            transform: scale(1.1);
+        }
+        footer {
+            text-align: center;
+            background: rgb(41, 3, 3);
+            color: white;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        footer a {
+            color: goldenrod;
+            text-decoration: none;
+        }
+        /* Scroll-to-top button */
+        #topBtn {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: red;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: background 0.3s, transform 0.3s;
+        }
+        #topBtn:hover {
+            background: goldenrod;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="image/logo.png" width="200px">
+        <h1>Sultan Solar & General Enterprises LTD</h1>
+        <h2 id="typing"></h2>
+    </header>
+
+    <nav>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Your sections remain the same -->
+
+    <footer>
+        &copy; 2025 Sultan Solar & General Enterprises LTD | Designed with Haidar Tech and Consultancy Services 08148819994
+        <img src="image/my logo.png" width="70px">
+    </footer>
+
+    <!-- Scroll-to-top button -->
+    <button id="topBtn">↑</button>
+
+    <script>
+        // Page fade-in
+        window.onload = () => {
+            document.body.style.opacity = 1;
+        };
+
+        // Typing effect
+        const text = "Powering Your Future with Clean Energy";
+        let i = 0;
+        function typingEffect() {
+            if (i < text.length) {
+                document.getElementById("typing").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typingEffect, 100);
+            }
+        }
+        typingEffect();
+
+        // Scroll-to-top button
+        let topBtn = document.getElementById("topBtn");
+        window.onscroll = () => {
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                topBtn.style.display = "block";
+            } else {
+                topBtn.style.display = "none";
+            }
+        };
+        topBtn.onclick = () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        // Highlight nav link on scroll
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll("nav a");
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute("id");
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("href").includes(current)) {
+                    link.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+    <section id="services">
+        <h2>Our Services</h2>
+        <ul>
+            <li>Solar Panel Installation</li>
+            <li>Solar Battery Installation & Backup Systems</li>
+            <li>Solar-Powered Water Pump Installation</li>
+            <li>Solar Inverter Supply & Setup</li>
+            <li>Street & Security Solar Lighting Installation</li>
+            <li>Solar-Powered Appliance Installation</li>
+            <li>Maintenance & Repair of Solar Systems</li>
+            <li>Energy Efficiency Consultation</li>
+            <li>Hybrid Solar Power Systems</li>
+            <li>Sales of Quality Solar Accessories</li>
+            
+        </ul>
+    </section>
+    <section id="unit">
+        <div class="desc">
+        <h2>Solar Panel Installation</h2>
+        <h4>Price:</h4>
+        </div>
+        <div class="img">
+        <img src="image/pannel 1.png" width="300px" alt="">
+        <img src="image/pannel 2.png" width" alt="300px">
+        <img src="image/pannel 3.png" width="300px">
+        </div>
+            </section>
+                 
+        </ul>
+    </section>
+    <section id="unit">
+        <div class="desc">
+        <h2>Solar Inverter Supply and Setup</h2>
+        <h4>Price:</h4>
+        </div>
+        <div class="img">
+        <img src="image/inverter 1.png" width="300px" alt="">
+        <img src="image/inverter 2.png" width="300px" alt="">
+        <img src="image/inverter 3.png" width="300px" alt="">
+        </div>
+            </section>
+            
+    <section id="unit">
+        <div class="desc">
+        <h2>Street and Security Solar Lighting Installation</h2>
+        <h4>Price:</h4>
+        </div>
+        <div class="img">
+        <img src="image/street1.jpg" width="300px" alt="">
+        <img src="image/street2.jpg" width="300px" alt="">
+        <img src="image/street3.jfif" width="300px">
+       
+        </div>
+            </section>
+            
+    <section id="unit">
+        <div class="desc">
+        <h2>Maintenance and Repairs of Solar Systems</h2>
+        <h4>Price:</h4>
+        </div>
+        <div class="img">
+        <img src="image/tools1.jfif" width="300px" alt="">
+        <img src="image/tools 2.jfif" width="300px" alt="">
+        <img src="image/tools 3.jfif" width="300px" alt="">
+        </div>
+            </section>
+            
+    <section id="unit">
+        <div class="desc">
+        <h2>Sales of Quality Solar Accessories </h2>
+        <h4>Price:</h4>
+        </div>
+        <div class="img">
+        <img src="image/fan 2.jfif" width="300px" alt="">
+        <img src="image/fan1.jfif"width" alt="300px">
+        <img src="image/AC1.jfif" width="300px" alt="">
+        <img src="image/AC2.jfif" width="300px" alt="">
+           </section>
+
+            <section id="unit">
+                <div class="desc">
+                <h2>Solar Batteries</h2>
+                <h4>Price:</h4>
+                </div>
+                <div class="img">
+                <img src="image/battery 1.png" width="300px" alt="">
+                <img src="image/battery 2.png" width="300px" alt="">
+                <img src="image/battery 3.png" width="300px" alt="">
+                </div>
+                    </section>
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p><strong>Address:</strong> Maiduguri Road, Beside MTN Office, Abba Ibrahim Way, Damaturu, Yobe State.</p>
+        <p><strong>Phone:</strong> 08033222954, 08035998244</p>
+        <p><strong>Email:</strong> <a href="mailto:sultansolar3686@gmail.com">sultansolar3686@gmail.com</a></p>
+    </section>
+
+    <footer>
+            &copy; 2025 Sultan Solar & General Enterprises LTD | Designed with Haidar Tech and Consultancy Services 08148819994
+            <img src="image/my logo.png"width="70px">
+    </footer>
+</body>
+</html>
